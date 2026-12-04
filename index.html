@@ -8,38 +8,57 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Poppins', sans-serif; }
-        .river-bg {
-            background: linear-gradient(180deg, #1e3a8a 0%, #0284c7 40%, #0369a1 70%, #1e3a8a 100%);
+        
+        /* Animasi Sungai & Ombak Realistis */
+        .river-scene {
+            background: linear-gradient(180deg, #0f172a 0%, #1e3a8a 30%, #0369a1 70%, #0c4a6e 100%);
+            background-size: 200% 100%;
+            animation: flowRiver 15s linear infinite;
         }
-        @keyframes paddle {
-            0% { transform: rotate(0deg); }
-            50% { transform: rotate(-25deg); }
-            100% { transform: rotate(0deg); }
+        @keyframes flowRiver {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 0%; }
         }
-        .anim-paddle { animation: paddle 0.8s infinite ease-in-out; transform-origin: top right; }
+
+        /* Riak Air / Wave Overlay */
+        .wave-layer {
+            background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0, rgba(255,255,255,0.03) 20px, transparent 20px, transparent 40px);
+        }
+
+        /* Animasi Dayung / Gerak Perahu */
+        @keyframes floatBoat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-3px) rotate(0.5deg); }
+        }
+        .boat-container {
+            animation: floatBoat 2s ease-in-out infinite;
+        }
     </style>
 </head>
-<body class="bg-slate-900 text-white h-screen w-screen overflow-hidden flex flex-col select-none">
+<body class="bg-slate-950 text-white h-screen w-screen overflow-hidden flex flex-col select-none">
 
     <!-- HALAMAN LOBBY / UTAMA -->
-    <div id="screen-lobby" class="flex-1 flex flex-col items-center justify-center p-6 bg-gradient-to-br from-indigo-950 via-slate-900 to-blue-950">
-        <div class="max-w-2xl w-full bg-slate-900/80 backdrop-blur-md border border-indigo-500/30 rounded-3xl p-8 shadow-2xl text-center">
-            <span class="bg-indigo-500/20 text-indigo-400 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full border border-indigo-500/30">Game Edukasi Interaktif</span>
-            <h1 class="text-4xl font-extrabold mt-4 mb-2 bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">Lomba Perahu Naga PAI</h1>
+    <div id="screen-lobby" class="flex-1 flex flex-col items-center justify-center p-6 bg-gradient-to-br from-indigo-950 via-slate-900 to-sky-950">
+        <div class="max-w-2xl w-full bg-slate-900/90 backdrop-blur-xl border border-sky-500/30 rounded-3xl p-8 shadow-2xl text-center relative overflow-hidden">
+            <div class="absolute -top-12 -right-12 w-32 h-32 bg-sky-500/10 rounded-full blur-2xl"></div>
+            <div class="absolute -bottom-12 -left-12 w-32 h-32 bg-amber-500/10 rounded-full blur-2xl"></div>
+
+            <span class="bg-sky-500/20 text-sky-400 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full border border-sky-500/30">Simulasi Interaktif 4 Regu</span>
+            <h1 class="text-4xl font-extrabold mt-4 mb-2 bg-gradient-to-r from-amber-400 via-orange-400 to-sky-400 bg-clip-text text-transparent">Lomba Perahu Naga PAI</h1>
             <p class="text-slate-300 text-sm mb-6">Materi Pendidikan Agama Islam & Budi Pekerti Kelas XII (Bab 1 - Bab 5)</p>
             
             <div class="bg-slate-800/80 rounded-2xl p-4 mb-6 text-left border border-slate-700">
-                <h3 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-2">Informasi Lomba:</h3>
+                <h3 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-2">Panduan Perlombaan:</h3>
                 <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside">
-                    <li>Diikuti oleh 4 Regu secara bersamaan (Merah, Biru, Hijau, Kuning).</li>
-                    <li>Menjawab benar melajukan perahu +100 poin.</li>
-                    <li>Menjawab salah mengunci kartu selama 3 detik.</li>
-                    <li>Regu pertama yang mencapai garis finish atau skor tertinggi juara!</li>
+                    <li>Diikuti 4 Regu secara serentak (<span class="text-rose-400 font-bold">Merah</span>, <span class="text-sky-400 font-bold">Biru</span>, <span class="text-emerald-400 font-bold">Hijau</span>, <span class="text-amber-400 font-bold">Kuning</span>).</li>
+                    <li>Setiap jawaban benar melajukan perahu naga dan menambah <span class="text-amber-400 font-bold">+100 Poin</span>.</li>
+                    <li>Jawaban salah akan memberikan penalti penguncian kartu selama <span class="text-rose-400 font-bold">3 detik</span>.</li>
+                    <li>Regu dengan perahu tercepat mencapai garis finish atau skor tertinggi keluar sebagai juara!</li>
                 </ul>
             </div>
 
-            <button onclick="mulaiLomba()" class="w-full py-4 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-bold rounded-2xl shadow-lg shadow-emerald-900/40 text-lg transition-all transform active:scale-95 cursor-pointer">
-                Mulai Lomba Sekarang! 🚀
+            <button onclick="mulaiLomba()" class="w-full py-4 bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold rounded-2xl shadow-lg shadow-sky-900/40 text-lg transition-all transform active:scale-95 cursor-pointer">
+                Mulai Lomba Sekarang! 🐉
             </button>
         </div>
     </div>
@@ -47,76 +66,116 @@
     <!-- HALAMAN ARENA LOMBA (LANDSCAPE FULL) -->
     <div id="screen-game" class="hidden flex-1 flex flex-col h-full w-full overflow-hidden">
         
-        <!-- HEADER / ATAS: SUNGAI & PERAHU NAGA -->
-        <div class="h-[45%] river-bg relative border-b-4 border-amber-500/50 flex flex-col justify-between p-3 overflow-hidden shadow-inner">
-            <!-- Garis Finish -->
-            <div class="absolute right-[8%] top-0 bottom-0 w-2 bg-repeating-linear-gradient border-r-4 border-dashed border-red-500 z-10 flex flex-col justify-center items-center">
-                <span class="bg-red-600 text-white text-[9px] font-extrabold px-1 py-2 rounded shadow rotate-90 tracking-widest">FINISH</span>
+        <!-- BAGIAN ATAS: SUNGAI & PERAHU NAGA REALISTIS -->
+        <div class="h-[45%] river-scene wave-layer relative border-b-4 border-amber-500/40 flex flex-col justify-between p-3 overflow-hidden shadow-2xl">
+            
+            <!-- Garis Finish Interaktif -->
+            <div class="absolute right-[10%] top-0 bottom-0 w-3 bg-red-600/80 border-r-4 border-dashed border-white z-10 flex flex-col justify-center items-center shadow-lg">
+                <span class="bg-red-700 text-white text-[10px] font-extrabold px-1.5 py-2.5 rounded shadow-md rotate-90 tracking-widest border border-red-400">FINISH</span>
             </div>
 
-            <!-- Header Info -->
-            <div class="flex justify-between items-center z-20 bg-slate-950/40 backdrop-blur-sm px-4 py-1.5 rounded-xl border border-white/10">
+            <!-- Header Info Sungai -->
+            <div class="flex justify-between items-center z-20 bg-slate-950/60 backdrop-blur-md px-4 py-1.5 rounded-xl border border-white/10 shadow">
                 <div class="flex items-center gap-2">
-                    <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Sungai Lomba PAI Bab 1-5</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-sky-300">Arena Sungai PAI Kelas XII (Bab 1 - 5)</span>
                 </div>
-                <div id="timer-display" class="text-xs font-bold bg-indigo-600/80 px-3 py-1 rounded-lg text-white">Waktu: 00:00</div>
+                <div id="timer-display" class="text-xs font-bold bg-sky-600/90 px-3 py-1 rounded-lg text-white shadow">Waktu: 00:00</div>
             </div>
 
-            <!-- 4 Jalur Perahu -->
+            <!-- 4 Jalur Perahu Naga -->
             <div class="flex flex-col justify-around flex-1 my-1">
-                <!-- Jalur 0: Merah -->
-                <div class="relative w-full h-10 border-b border-white/10 flex items-center">
-                    <div class="absolute left-2 text-[10px] font-bold text-rose-400 w-16">Regu Merah</div>
-                    <div id="boat-0" class="absolute left-[5%] transition-all duration-300 flex items-center z-10">
-                        <div class="bg-rose-600 text-white font-extrabold text-[10px] px-2 py-0.5 rounded-full shadow border border-rose-300 flex items-center gap-1">
-                            🐉 R.Merah <span id="score-boat-0" class="bg-black/40 px-1 rounded text-[9px]">0 pt</span>
+                
+                <!-- Jalur 0: Regu Merah -->
+                <div class="relative w-full h-11 border-b border-white/10 flex items-center">
+                    <div class="absolute left-2 text-[10px] font-bold text-rose-300 bg-rose-950/60 px-2 py-0.5 rounded border border-rose-500/30 z-20">Regu Merah</div>
+                    <div id="boat-0" class="absolute left-[5%] transition-all duration-500 flex items-center z-10 boat-container">
+                        <!-- Perahu Naga SVG Realistis -->
+                        <div class="flex items-center drop-shadow-[0_4px_6px_rgba(225,29,72,0.5)]">
+                            <svg class="w-16 h-8 text-rose-500" viewBox="0 0 100 50" fill="currentColor">
+                                <path d="M10,35 Q30,45 60,40 Q90,35 95,25 Q90,15 60,20 Q30,25 10,35 Z" fill="#e11d48"/>
+                                <circle cx="92" cy="22" r="3" fill="#fbbf24"/> <!-- Mata Naga -->
+                                <path d="M85,15 Q95,10 98,22 L90,25 Z" fill="#fda4af"/> <!-- Kepala Naga -->
+                                <path d="M5,37 Q25,48 55,42 L50,30 Q25,32 5,37 Z" fill="#9f1239"/> <!-- Badan Bawah -->
+                            </svg>
+                            <div class="bg-rose-600 text-white font-extrabold text-[10px] px-2 py-0.5 rounded-full shadow-lg border border-rose-300 flex items-center gap-1 -ml-3 z-30">
+                                🐉 <span id="score-boat-0">0 pt</span>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <!-- Jalur 1: Biru -->
-                <div class="relative w-full h-10 border-b border-white/10 flex items-center">
-                    <div class="absolute left-2 text-[10px] font-bold text-sky-400 w-16">Regu Biru</div>
-                    <div id="boat-1" class="absolute left-[5%] transition-all duration-300 flex items-center z-10">
-                        <div class="bg-sky-600 text-white font-extrabold text-[10px] px-2 py-0.5 rounded-full shadow border border-sky-300 flex items-center gap-1">
-                            🐉 R.Biru <span id="score-boat-1" class="bg-black/40 px-1 rounded text-[9px]">0 pt</span>
+
+                <!-- Jalur 1: Regu Biru -->
+                <div class="relative w-full h-11 border-b border-white/10 flex items-center">
+                    <div class="absolute left-2 text-[10px] font-bold text-sky-300 bg-sky-950/60 px-2 py-0.5 rounded border border-sky-500/30 z-20">Regu Biru</div>
+                    <div id="boat-1" class="absolute left-[5%] transition-all duration-500 flex items-center z-10 boat-container">
+                        <div class="flex items-center drop-shadow-[0_4px_6px_rgba(2,132,199,0.5)]">
+                            <svg class="w-16 h-8 text-sky-500" viewBox="0 0 100 50" fill="currentColor">
+                                <path d="M10,35 Q30,45 60,40 Q90,35 95,25 Q90,15 60,20 Q30,25 10,35 Z" fill="#0284c7"/>
+                                <circle cx="92" cy="22" r="3" fill="#fbbf24"/>
+                                <path d="M85,15 Q95,10 98,22 L90,25 Z" fill="#bae6fd"/>
+                                <path d="M5,37 Q25,48 55,42 L50,30 Q25,32 5,37 Z" fill="#0369a1"/>
+                            </svg>
+                            <div class="bg-sky-600 text-white font-extrabold text-[10px] px-2 py-0.5 rounded-full shadow-lg border border-sky-300 flex items-center gap-1 -ml-3 z-30">
+                                🐉 <span id="score-boat-1">0 pt</span>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <!-- Jalur 2: Hijau -->
-                <div class="relative w-full h-10 border-b border-white/10 flex items-center">
-                    <div class="absolute left-2 text-[10px] font-bold text-emerald-400 w-16">Regu Hijau</div>
-                    <div id="boat-2" class="absolute left-[5%] transition-all duration-300 flex items-center z-10">
-                        <div class="bg-emerald-600 text-white font-extrabold text-[10px] px-2 py-0.5 rounded-full shadow border border-emerald-300 flex items-center gap-1">
-                            🐉 R.Hijau <span id="score-boat-2" class="bg-black/40 px-1 rounded text-[9px]">0 pt</span>
+
+                <!-- Jalur 2: Regu Hijau -->
+                <div class="relative w-full h-11 border-b border-white/10 flex items-center">
+                    <div class="absolute left-2 text-[10px] font-bold text-emerald-300 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-500/30 z-20">Regu Hijau</div>
+                    <div id="boat-2" class="absolute left-[5%] transition-all duration-500 flex items-center z-10 boat-container">
+                        <div class="flex items-center drop-shadow-[0_4px_6px_rgba(5,150,105,0.5)]">
+                            <svg class="w-16 h-8 text-emerald-500" viewBox="0 0 100 50" fill="currentColor">
+                                <path d="M10,35 Q30,45 60,40 Q90,35 95,25 Q90,15 60,20 Q30,25 10,35 Z" fill="#059669"/>
+                                <circle cx="92" cy="22" r="3" fill="#fbbf24"/>
+                                <path d="M85,15 Q95,10 98,22 L90,25 Z" fill="#a7f3d0"/>
+                                <path d="M5,37 Q25,48 55,42 L50,30 Q25,32 5,37 Z" fill="#047857"/>
+                            </svg>
+                            <div class="bg-emerald-600 text-white font-extrabold text-[10px] px-2 py-0.5 rounded-full shadow-lg border border-emerald-300 flex items-center gap-1 -ml-3 z-30">
+                                🐉 <span id="score-boat-2">0 pt</span>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <!-- Jalur 3: Kuning -->
-                <div class="relative w-full h-10 flex items-center">
-                    <div class="absolute left-2 text-[10px] font-bold text-amber-400 w-16">Regu Kuning</div>
-                    <div id="boat-3" class="absolute left-[5%] transition-all duration-300 flex items-center z-10">
-                        <div class="bg-amber-600 text-white font-extrabold text-[10px] px-2 py-0.5 rounded-full shadow border border-amber-300 flex items-center gap-1">
-                            🐉 R.Kuning <span id="score-boat-3" class="bg-black/40 px-1 rounded text-[9px]">0 pt</span>
+
+                <!-- Jalur 3: Regu Kuning -->
+                <div class="relative w-full h-11 flex items-center">
+                    <div class="absolute left-2 text-[10px] font-bold text-amber-300 bg-amber-950/60 px-2 py-0.5 rounded border border-amber-500/30 z-20">Regu Kuning</div>
+                    <div id="boat-3" class="absolute left-[5%] transition-all duration-500 flex items-center z-10 boat-container">
+                        <div class="flex items-center drop-shadow-[0_4px_6px_rgba(217,119,6,0.5)]">
+                            <svg class="w-16 h-8 text-amber-500" viewBox="0 0 100 50" fill="currentColor">
+                                <path d="M10,35 Q30,45 60,40 Q90,35 95,25 Q90,15 60,20 Q30,25 10,35 Z" fill="#d97706"/>
+                                <circle cx="92" cy="22" r="3" fill="#ef4444"/>
+                                <path d="M85,15 Q95,10 98,22 L90,25 Z" fill="#fde68a"/>
+                                <path d="M5,37 Q25,48 55,42 L50,30 Q25,32 5,37 Z" fill="#b45309"/>
+                            </svg>
+                            <div class="bg-amber-600 text-white font-extrabold text-[10px] px-2 py-0.5 rounded-full shadow-lg border border-amber-300 flex items-center gap-1 -ml-3 z-30">
+                                🐉 <span id="score-boat-3">0 pt</span>
+                            </div>
                         </div>
                     </div>
                 </div>
+
             </div>
         </div>
 
-        <!-- BAWAH: 4 KOTAK SOAL BERDAMPINGAN UNTUK 4 REGU -->
+        <!-- BAGIAN BAWAH: 4 KOTAK SOAL BERDAMPINGAN UNTUK 4 REGU -->
         <div class="flex-1 bg-slate-950 p-3 grid grid-cols-4 gap-3 overflow-hidden">
             
             <!-- KARTU REGU 0 (MERAH) -->
-            <div id="card-team-0" class="bg-slate-900 border-2 border-rose-600/60 rounded-2xl p-3 flex flex-col justify-between shadow-lg relative overflow-hidden">
+            <div id="card-team-0" class="bg-slate-900/90 border-2 border-rose-600/60 rounded-2xl p-3 flex flex-col justify-between shadow-xl relative overflow-hidden">
                 <div class="flex justify-between items-center border-b border-rose-500/30 pb-2">
-                    <span class="text-xs font-bold text-rose-400">Regu Merah</span>
+                    <span class="text-xs font-bold text-rose-400 flex items-center gap-1">🔴 Regu Merah</span>
                     <span id="stat-team-0" class="text-[10px] bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded-full font-semibold">Skor: 0 | Benar: 0</span>
                 </div>
                 <div id="quiz-content-0" class="flex-1 flex flex-col justify-center my-2">
                     <p id="question-text-0" class="text-xs font-semibold text-slate-100 mb-2 leading-relaxed">Memuat soal...</p>
                     <div id="options-container-0" class="grid grid-cols-1 gap-1.5"></div>
                 </div>
-                <div id="lock-overlay-0" class="absolute inset-0 bg-slate-950/80 backdrop-blur-xs hidden flex flex-col items-center justify-center z-20">
+                <div id="lock-overlay-0" class="absolute inset-0 bg-slate-950/85 backdrop-blur-xs hidden flex flex-col items-center justify-center z-20">
                     <span class="text-2xl mb-1">⏳</span>
                     <span class="text-xs font-bold text-amber-400">Penalti Salah!</span>
                     <span id="lock-timer-0" class="text-lg font-extrabold text-white">3s</span>
@@ -124,16 +183,16 @@
             </div>
 
             <!-- KARTU REGU 1 (BIRU) -->
-            <div id="card-team-1" class="bg-slate-900 border-2 border-sky-600/60 rounded-2xl p-3 flex flex-col justify-between shadow-lg relative overflow-hidden">
+            <div id="card-team-1" class="bg-slate-900/90 border-2 border-sky-600/60 rounded-2xl p-3 flex flex-col justify-between shadow-xl relative overflow-hidden">
                 <div class="flex justify-between items-center border-b border-sky-500/30 pb-2">
-                    <span class="text-xs font-bold text-sky-400">Regu Biru</span>
+                    <span class="text-xs font-bold text-sky-400 flex items-center gap-1">🔵 Regu Biru</span>
                     <span id="stat-team-1" class="text-[10px] bg-sky-500/20 text-sky-300 px-2 py-0.5 rounded-full font-semibold">Skor: 0 | Benar: 0</span>
                 </div>
                 <div id="quiz-content-1" class="flex-1 flex flex-col justify-center my-2">
                     <p id="question-text-1" class="text-xs font-semibold text-slate-100 mb-2 leading-relaxed">Memuat soal...</p>
                     <div id="options-container-1" class="grid grid-cols-1 gap-1.5"></div>
                 </div>
-                <div id="lock-overlay-1" class="absolute inset-0 bg-slate-950/80 backdrop-blur-xs hidden flex flex-col items-center justify-center z-20">
+                <div id="lock-overlay-1" class="absolute inset-0 bg-slate-950/85 backdrop-blur-xs hidden flex flex-col items-center justify-center z-20">
                     <span class="text-2xl mb-1">⏳</span>
                     <span class="text-xs font-bold text-amber-400">Penalti Salah!</span>
                     <span id="lock-timer-1" class="text-lg font-extrabold text-white">3s</span>
@@ -141,16 +200,16 @@
             </div>
 
             <!-- KARTU REGU 2 (HIJAU) -->
-            <div id="card-team-2" class="bg-slate-900 border-2 border-emerald-600/60 rounded-2xl p-3 flex flex-col justify-between shadow-lg relative overflow-hidden">
+            <div id="card-team-2" class="bg-slate-900/90 border-2 border-emerald-600/60 rounded-2xl p-3 flex flex-col justify-between shadow-xl relative overflow-hidden">
                 <div class="flex justify-between items-center border-b border-emerald-500/30 pb-2">
-                    <span class="text-xs font-bold text-emerald-400">Regu Hijau</span>
+                    <span class="text-xs font-bold text-emerald-400 flex items-center gap-1">🟢 Regu Hijau</span>
                     <span id="stat-team-2" class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full font-semibold">Skor: 0 | Benar: 0</span>
                 </div>
                 <div id="quiz-content-2" class="flex-1 flex flex-col justify-center my-2">
                     <p id="question-text-2" class="text-xs font-semibold text-slate-100 mb-2 leading-relaxed">Memuat soal...</p>
                     <div id="options-container-2" class="grid grid-cols-1 gap-1.5"></div>
                 </div>
-                <div id="lock-overlay-2" class="absolute inset-0 bg-slate-950/80 backdrop-blur-xs hidden flex flex-col items-center justify-center z-20">
+                <div id="lock-overlay-2" class="absolute inset-0 bg-slate-950/85 backdrop-blur-xs hidden flex flex-col items-center justify-center z-20">
                     <span class="text-2xl mb-1">⏳</span>
                     <span class="text-xs font-bold text-amber-400">Penalti Salah!</span>
                     <span id="lock-timer-2" class="text-lg font-extrabold text-white">3s</span>
@@ -158,16 +217,16 @@
             </div>
 
             <!-- KARTU REGU 3 (KUNING) -->
-            <div id="card-team-3" class="bg-slate-900 border-2 border-amber-600/60 rounded-2xl p-3 flex flex-col justify-between shadow-lg relative overflow-hidden">
+            <div id="card-team-3" class="bg-slate-900/90 border-2 border-amber-600/60 rounded-2xl p-3 flex flex-col justify-between shadow-xl relative overflow-hidden">
                 <div class="flex justify-between items-center border-b border-amber-500/30 pb-2">
-                    <span class="text-xs font-bold text-amber-400">Regu Kuning</span>
+                    <span class="text-xs font-bold text-amber-400 flex items-center gap-1">🟡 Regu Kuning</span>
                     <span id="stat-team-3" class="text-[10px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full font-semibold">Skor: 0 | Benar: 0</span>
                 </div>
                 <div id="quiz-content-3" class="flex-1 flex flex-col justify-center my-2">
                     <p id="question-text-3" class="text-xs font-semibold text-slate-100 mb-2 leading-relaxed">Memuat soal...</p>
                     <div id="options-container-3" class="grid grid-cols-1 gap-1.5"></div>
                 </div>
-                <div id="lock-overlay-3" class="absolute inset-0 bg-slate-950/80 backdrop-blur-xs hidden flex flex-col items-center justify-center z-20">
+                <div id="lock-overlay-3" class="absolute inset-0 bg-slate-950/85 backdrop-blur-xs hidden flex flex-col items-center justify-center z-20">
                     <span class="text-2xl mb-1">⏳</span>
                     <span class="text-xs font-bold text-amber-400">Penalti Salah!</span>
                     <span id="lock-timer-3" class="text-lg font-extrabold text-white">3s</span>
@@ -179,12 +238,12 @@
 
     <!-- MODAL SELESAI / PODIUM JUARA -->
     <div id="screen-finish" class="hidden fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 flex items-center justify-center p-6">
-        <div class="bg-slate-900 border border-indigo-500/40 rounded-3xl p-8 max-w-lg w-full text-center shadow-2xl">
+        <div class="bg-slate-900 border border-sky-500/40 rounded-3xl p-8 max-w-lg w-full text-center shadow-2xl">
             <span class="text-4xl">🏆</span>
             <h2 class="text-3xl font-extrabold text-white mt-2 mb-1">Lomba Selesai!</h2>
-            <p class="text-slate-400 text-xs mb-6">Berikut adalah hasil akhir perlombaan PAI Kelas XII</p>
+            <p class="text-slate-400 text-xs mb-6">Hasil Akhir Perlombaan PAI Kelas XII Bab 1-5</p>
             <div id="podium-list" class="space-y-3 mb-6 text-left"></div>
-            <button onclick="location.reload()" class="w-full py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl shadow-lg transition cursor-pointer">
+            <button onclick="location.reload()" class="w-full py-3 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-xl shadow-lg transition cursor-pointer">
                 Mainkan Lagi 🔄
             </button>
         </div>
@@ -202,87 +261,4 @@
             { q: "Bab 3: Hukum asal muamalah (transaksi/ekonomi) dalam Islam adalah...", o: ["Haram sampai ada dalil melarang", "Mubah (boleh) selama tidak ada dalil melarang", "Makruh secara mutlak", "Wajib bagi pedagang"], a: 1 },
             { q: "Bab 3: Praktik ekonomi Islam melarang keras adanya unsur...", o: ["Keuntungan wajar", "Riba, gharar, dan maisir", "Kerjasama bagi hasil", "Jual beli tunai"], a: 1 },
             { q: "Bab 3: Akad kerjasama antara pemilik modal dan pengelola usaha disebut...", o: ["Mudharabah", "Murabahah", "Ijarah", "Wadi'ah"], a: 0 },
-            { q: "Bab 4: Pernikahan dalam Islam pada dasarnya hukum asalnya adalah...", o: ["Haram", "Sunnah / Mubah tergantung kondisi", "Makruh", "Wajib bagi semua umur"], a: 1 },
-            { q: "Bab 4: Tujuan utama pernikahan dalam Islam adalah...", o: ["Membentuk keluarga sakinah, mawaddah, warahmah", "Mencari kekayaan materi semata", "Menaikkan status sosial", "Mengikuti tren masyarakat"], a: 0 },
-            { q: "Bab 4: Hak suami atas istri dalam rumah tangga adalah...", o: ["Ditaati dalam kebaikan dan dijaga kehormatannya", "Mencari nafkah utama", "Menguasai harta pribadi istri", "Memaksa istri bekerja"], a: 0 },
-            { q: "Bab 5: Ketentuan pembagian harta waris dalam Islam diatur secara pasti dalam...", o: ["Ilmu Faraid", "Ilmu Mantiq", "Ilmu Nahwu", "Ilmu Hadits"], a: 0 },
-            { q: "Bab 5: Ahli waris yang mendapat bagian tetap (dzawur furud) contohnya adalah...", o: ["Anak angkat", "Suami / Istri / Ibu / Ayah", "Teman akrab", "Tetangga dekat"], a: 1 },
-            { q: "Bab 5: Hikmah utama disyariatkannya hukum waris dalam Islam adalah...", o: ["Mencegah perpecahan & perselisihan keluarga", "Memperkaya salah satu pihak", "Menghabiskan harta peninggalan", "Membuat repot ahli waris"], a: 0 }
-        ];
-
-        let teams = [
-            { id: 0, name: "Regu Merah", score: 0, correct: 0, wrong: 0, pos: 5, qIndex: 0, questions: [], locked: false },
-            { id: 1, name: "Regu Biru", score: 0, correct: 0, wrong: 0, pos: 5, qIndex: 0, questions: [], locked: false },
-            { id: 2, name: "Regu Hijau", score: 0, correct: 0, wrong: 0, pos: 5, qIndex: 0, questions: [], locked: false },
-            { id: 3, name: "Regu Kuning", score: 0, correct: 0, wrong: 0, pos: 5, qIndex: 0, questions: [], locked: false }
-        ];
-
-        let gameActive = false;
-        let startTime = 0;
-        let timerInterval = null;
-
-        function shuffle(array) {
-            let arr = [...array];
-            for (let i = arr.length - 1; i > 0; i--) {
-                let j = Math.floor(Math.random() * (i + 1));
-                [arr[i], arr[j]] = [arr[j], arr[i]];
-            }
-            return arr;
-        }
-
-        function mulaiLomba() {
-            document.getElementById('screen-lobby').classList.add('hidden');
-            document.getElementById('screen-game').classList.remove('hidden');
-            
-            // Inisialisasi soal acak untuk masing-masing regu
-            teams.forEach(t => {
-                t.questions = shuffle(bankSoal);
-                t.score = 0;
-                t.correct = 0;
-                t.wrong = 0;
-                t.pos = 5;
-                t.qIndex = 0;
-                t.locked = false;
-                loadQuestion(t.id);
-            });
-
-            gameActive = true;
-            startTime = Date.now();
-            timerInterval = setInterval(updateTimer, 1000);
-        }
-
-        function updateTimer() {
-            if (!gameActive) return;
-            let elapsed = Math.floor((Date.now() - startTime) / 1000);
-            let m = String(Math.floor(elapsed / 60)).padStart(2, '0');
-            let s = String(elapsed % 60).padStart(2, '0');
-            document.getElementById('timer-display').innerText = `Waktu: ${m}:${s}`;
-        }
-
-        function loadQuestion(teamId) {
-            let t = teams[teamId];
-            if (t.qIndex >= t.questions.length) {
-                t.qIndex = 0; // ulang jika habis
-                t.questions = shuffle(bankSoal);
-            }
-
-            let currentQ = t.questions[t.qIndex];
-            document.getElementById(`question-text-${teamId}`).innerText = currentQ.q;
-
-            let optContainer = document.getElementById(`options-container-${teamId}`);
-            optContainer.innerHTML = '';
-
-            currentQ.o.forEach((opt, idx) => {
-                let btn = document.createElement('button');
-                btn.className = "w-full text-left text-[11px] bg-slate-800 hover:bg-indigo-700/60 border border-slate-700 p-2 rounded-xl transition font-medium text-slate-200 cursor-pointer";
-                btn.innerText = `${String.fromCharCode(65 + idx)}. ${opt}`;
-                btn.onclick = () => jawabSoal(teamId, idx, currentQ.a);
-                optContainer.appendChild(btn);
-            });
-
-            document.getElementById(`stat-team-${teamId}`).innerText = `Skor: ${t.score} | Benar: ${t.correct}`;
-        }
-
-        function jawabSoal(teamId, selectedIdx, correctIdx) {
-            let t = teams[teamId];
-            if (t.locked || !gameActive) return;
+            { q: "Bab 4: Pernikahan dalam Islam pada dasarnya hukum asalnya adalah...
