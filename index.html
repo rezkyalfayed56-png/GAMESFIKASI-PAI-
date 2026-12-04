@@ -26,7 +26,7 @@
 <body class="bg-slate-950 text-white h-screen w-screen overflow-hidden flex flex-col select-none m-0 p-0">
 
     <!-- TOMBOL KONTROL MUSIK -->
-    <button onclick="toggleMusic()" id="btn-music" class="fixed top-2 right-3 z-50 bg-slate-900/80 hover:bg-slate-800 border border-sky-500/40 text-sky-400 text-xs font-bold px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1.5 cursor-pointer backdrop-blur-md">
+    <button type="button" onclick="toggleMusic()" id="btn-music" class="fixed top-2 right-3 z-50 bg-slate-900/80 hover:bg-slate-800 border border-sky-500/40 text-sky-400 text-xs font-bold px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1.5 cursor-pointer backdrop-blur-md">
         <span>🔇 Musik Off</span>
     </button>
 
@@ -82,7 +82,7 @@
                 </ul>
             </div>
 
-            <button type="button" onclick="mulaiLomba()" class="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold rounded-2xl shadow-lg text-sm cursor-pointer transition transform active:scale-95">
+            <button type="button" id="btn-mulai" class="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold rounded-2xl shadow-lg text-sm cursor-pointer transition transform active:scale-95">
                 Mulai Lomba Sekarang! 🚀
             </button>
         </div>
@@ -210,6 +210,13 @@
             return arr;
         }
 
+        document.addEventListener("DOMContentLoaded", function() {
+            const btnMulai = document.getElementById('btn-mulai');
+            if (btnMulai) {
+                btnMulai.addEventListener('click', mulaiLomba);
+            }
+        });
+
         function mulaiLomba() {
             const audio = document.getElementById('bg-music');
             audio.play().then(() => {
@@ -219,7 +226,6 @@
 
             document.getElementById('target-display').innerText = targetSteps;
 
-            // Inisialisasi regu sesuai pilihan
             teams = [];
             for (let i = 0; i < selectedTeamCount; i++) {
                 let cfg = teamConfigs[i];
@@ -281,7 +287,6 @@
             });
             document.getElementById('boat-tracks-container').innerHTML = tracksHtml;
 
-            // Grid soal bawah menyesuaikan jumlah regu (grid-cols-2 sampai grid-cols-5)
             let gridColsClass = selectedTeamCount === 5 ? 'grid-cols-5' : selectedTeamCount === 4 ? 'grid-cols-4' : selectedTeamCount === 3 ? 'grid-cols-3' : 'grid-cols-2';
             let gridsContainer = document.getElementById('quiz-grids-container');
             gridsContainer.className = `flex-1 bg-slate-950 p-2.5 grid ${gridColsClass} gap-2.5 overflow-hidden`;
@@ -351,8 +356,6 @@
                 t.score += 100;
                 t.correct++;
                 
-                // Hitung kemajuan perahu berdasarkan panjang arena (targetSteps)
-                // Posisi max finish ada di sekitar 78% di layar
                 let stepSize = 73 / targetSteps;
                 t.pos = Math.min(t.pos + stepSize, 78);
                 
